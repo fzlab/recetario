@@ -7,7 +7,7 @@
 
   <!-- PWA & Theme Settings -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#059669">
+  <meta name="theme-color" content="#f5a3b8">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,125 +18,227 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- SDK de Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 12px 32px -8px rgba(138, 92, 124, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    body {
+      background-color: #fdf2f5;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(251, 182, 206, 0.65) 0%, transparent 48%),
+        radial-gradient(circle at 88% 18%, rgba(216, 180, 254, 0.58) 0%, transparent 50%),
+        radial-gradient(circle at 78% 82%, rgba(254, 240, 138, 0.62) 0%, transparent 52%),
+        radial-gradient(circle at 22% 86%, rgba(253, 186, 116, 0.42) 0%, transparent 48%),
+        linear-gradient(155deg, #fff5f7 0%, #f8f2ff 52%, #fffbeb 100%);
+      background-attachment: fixed;
+      color: #2d2338;
+      min-height: 100vh;
+    }
+
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .liquid-glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(4px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 36px -10px rgba(124, 82, 122, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Superficie flotante para menús desplegables con alta legibilidad y elevación */
+    .liquid-dropdown {
+      background: rgba(255, 252, 254, 0.97);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(244, 184, 206, 0.75);
+      box-shadow: 0 18px 40px -8px rgba(92, 54, 94, 0.28), inset 0 1px 2px rgba(255, 255, 255, 1);
+    }
+
+    .liquid-input {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 6px 18px -6px rgba(145, 102, 138, 0.12);
+      transition: all 0.25s ease;
+    }
+
+    .liquid-input:focus {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(244, 143, 177, 0.8);
+      box-shadow: 0 0 0 3px rgba(244, 143, 177, 0.22), 0 8px 20px -6px rgba(145, 102, 138, 0.16);
+    }
+
+    .liquid-cta {
+      background: linear-gradient(95deg, #f59bb2 0%, #fbc29b 52%, #fde08d 100%);
+      color: #2c1e2e;
+      box-shadow: 0 10px 24px -6px rgba(236, 138, 165, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .liquid-cta:hover {
+      filter: brightness(1.03);
+      box-shadow: 0 14px 28px -6px rgba(236, 138, 165, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    .liquid-cta:active {
+      transform: scale(0.98);
+    }
+
+    .liquid-pill-active {
+      background: linear-gradient(135deg, rgba(249, 168, 212, 0.55), rgba(254, 240, 138, 0.55));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 14px -4px rgba(180, 110, 150, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .kitchen-glass-bg {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(251, 182, 206, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(216, 180, 254, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(254, 240, 138, 0.26) 0%, transparent 50%),
+        linear-gradient(165deg, #271624 0%, #1d152b 55%, #261b18 100%);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+    }
+  </style>
 </head>
-<body class="bg-gray-100 text-gray-800 pb-24">
+<body class="pb-28 antialiased selection:bg-pink-200 selection:text-purple-950">
 
   <!-- TOAST DE NOTIFICACIÓN FLOTANTE -->
-  <div id="toast-notificacion" class="fixed top-20 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-2.5 rounded-xl shadow-2xl z-50 flex items-center gap-2 text-sm font-medium transition-all duration-300 opacity-0 pointer-events-none">
-    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+  <div id="toast-notificacion" class="fixed top-20 left-1/2 -translate-x-1/2 liquid-glass-strong text-[#2d2338] px-4 py-2.5 rounded-2xl z-50 flex items-center gap-2.5 text-sm font-semibold transition-all duration-300 opacity-0 pointer-events-none">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-rose-500"></i>
     <span id="toast-mensaje">Receta guardada con éxito</span>
   </div>
 
   <!-- Encabezado -->
-  <header class="bg-emerald-600 text-white p-4 shadow-md sticky top-0 z-10 max-w-xl mx-auto flex items-center justify-between">
+  <header class="liquid-glass-strong text-[#2d2338] px-4 py-3.5 rounded-b-3xl sticky top-0 z-20 max-w-xl mx-auto flex items-center justify-between">
     <!-- Izquierda: Botón de Actualizar -->
-    <button onclick="cargarRecetasManual()" class="text-white hover:text-emerald-200 p-2 text-xl" title="Actualizar recetas">
+    <button onclick="cargarRecetasManual()" class="liquid-glass text-[#4a3552] hover:text-rose-600 p-2.5 rounded-full w-10 h-10 flex items-center justify-center text-lg transition-transform active:scale-95" title="Actualizar recetas">
       <i id="iconActualizar" class="fa-solid fa-rotate"></i>
     </button>
 
     <!-- Centro: Título y Estatus de Red -->
     <div class="text-center">
-      <h1 class="text-lg font-bold leading-tight">
-        <span class="block text-x uppercase tracking-wider font-normal">Mi Recetario</span>
+      <h1 class="text-lg font-bold leading-tight tracking-wide text-[#2d2338]">
+        <span class="block text-sm uppercase tracking-widest font-semibold">Mi Recetario</span>
       </h1>
-      <span id="conexionStatus" class="text-[10px] text-emerald-200 font-medium">Verificando red...</span>
+      <span id="conexionStatus" class="text-[11px] text-purple-700/80 font-semibold">Verificando red...</span>
     </div>
 
     <!-- Derecha: Widget de Reloj en Vivo (Sin segundos) -->
-    <div id="reloj-widget" class="text-right text-xs font-medium leading-tight">
+    <div id="reloj-widget" class="liquid-glass px-3 py-1.5 rounded-2xl text-right text-xs font-medium leading-tight text-[#3c2b47]">
       <!-- Se llena dinámicamente -->
     </div>
   </header>
 
   <!-- Contenedor Principal -->
-  <main class="max-w-xl mx-auto p-4">
+  <main class="max-w-xl mx-auto p-4 space-y-2">
 
     <!-- SECCIÓN: VER RECETAS -->
     <section id="sec-recetas" class="tab-content">
       <!-- Barra de búsqueda debajo del título -->
-      <div class="mb-4 space-y-2">
-        <h2 class="text-xl font-bold">Mis Recetas</h2>
+      <div class="mb-5 space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-2xl font-bold tracking-tight text-[#2d2338]">Mis Recetas</h2>
+<!--          <span class="text-xs font-semibold px-3 py-1 rounded-full liquid-glass text-purple-800/80">
+            <i class="fa-solid fa-sparkles mr-1 text-amber-500"></i>Liquid Glass
+          </span> -->
+        </div>
         <div class="relative w-full">
-          <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-gray-400">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-purple-500/70">
             <i class="fa-solid fa-magnifying-glass"></i>
           </span>
-          <input type="text" id="buscar" oninput="renderRecetas()" placeholder="Buscar receta..." class="w-full p-2.5 pl-10 text-base border rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="text" id="buscar" oninput="renderRecetas()" placeholder="Buscar receta..." class="w-full py-3 pr-4 pl-11 text-base rounded-2xl liquid-input text-[#2d2338] placeholder:text-[#7b6787] focus:outline-none">
         </div>
       </div>
       <div id="lista-recetas" class="space-y-4">
-        <p class="text-center text-gray-500 py-4"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Cargando recetas...</p>
+        <p class="text-center text-[#6d597a] py-6 liquid-glass rounded-2xl"><i class="fa-solid fa-spinner fa-spin mr-2 text-rose-400"></i>Cargando recetas...</p>
       </div>
     </section>
 
     <!-- SECCIÓN: AGREGAR / EDITAR RECETA -->
     <section id="sec-agregar" class="tab-content hidden">
-      <h2 id="titulo-form" class="text-xl font-bold mb-4">Nueva Receta</h2>
-      <form id="form-receta" onsubmit="guardarReceta(event)" class="bg-white p-5 rounded-xl shadow space-y-6">
+      <h2 id="titulo-form" class="text-2xl font-bold tracking-tight mb-4 px-1 text-[#2d2338]">Nueva Receta</h2>
+      <form id="form-receta" onsubmit="guardarReceta(event)" class="liquid-glass p-5 rounded-3xl space-y-5">
         
         <!-- Grupo 1: Información General -->
-        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
-          <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">1. Información General</h3>
+        <div class="liquid-glass-strong p-4 rounded-2xl space-y-3.5 relative z-10">
+          <h3 class="text-xs font-bold text-purple-800 uppercase tracking-wider">1. Información General</h3>
           <div>
-            <label class="block text-sm font-bold text-gray-700 mb-1">Nombre de la Receta <span class="text-red-500">*</span></label>
-            <input type="text" id="rec-nombre" required class="w-full p-2.5 text-base border rounded-lg bg-white" placeholder="Ej. Pastel de Chocolate">
+            <label class="block text-sm font-bold text-[#382944] mb-1.5">Nombre de la Receta <span class="text-rose-500">*</span></label>
+            <input type="text" id="rec-nombre" required class="w-full p-3 text-base rounded-2xl liquid-input text-[#2d2338] placeholder:text-[#867391] focus:outline-none" placeholder="Ej. Pastel de Chocolate">
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-sm font-bold text-gray-700 mb-1">Molde</label>
-              <input type="text" id="rec-molde" placeholder="Ej. Redondo 24cm" class="w-full p-2.5 text-base border rounded-lg bg-white">
+              <label class="block text-sm font-bold text-[#382944] mb-1.5">Molde</label>
+              <input type="text" id="rec-molde" placeholder="Ej. Redondo 24cm" class="w-full p-3 text-base rounded-2xl liquid-input text-[#2d2338] placeholder:text-[#867391] focus:outline-none">
             </div>
             <div>
-              <label class="block text-sm font-bold text-gray-700 mb-1">Tiempo (min)</label>
-              <input type="number" id="rec-tiempo" placeholder="30" class="w-full p-2.5 text-base border rounded-lg bg-white">
+              <label class="block text-sm font-bold text-[#382944] mb-1.5">Tiempo (min)</label>
+              <input type="number" id="rec-tiempo" placeholder="30" class="w-full p-3 text-base rounded-2xl liquid-input text-[#2d2338] placeholder:text-[#867391] focus:outline-none">
             </div>
           </div>
         </div>
 
-        <!-- Grupo 2: Ingredientes Dinámicos con Medida Personalizada -->
-        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
-          <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">2. Ingredientes <span class="text-red-500">*</span></h3>
-          <div id="contenedor-ingredientes-receta" class="space-y-2 mb-2"></div>
-          <button type="button" onclick="agregarFilaIngrediente()" class="text-sm bg-emerald-100 text-emerald-800 px-3 py-2 rounded-lg font-semibold hover:bg-emerald-200 transition-colors">
+        <!-- Grupo 2: Ingredientes Dinámicos con Medida Personalizada (z-20 para quedar encima de Grupo 3) -->
+        <div id="grupo-ingredientes" class="liquid-glass-strong p-4 rounded-2xl space-y-3 relative z-20">
+          <h3 class="text-xs font-bold text-purple-800 uppercase tracking-wider">2. Ingredientes <span class="text-rose-500">*</span></h3>
+          <div id="contenedor-ingredientes-receta" class="space-y-2.5 mb-2 relative z-20"></div>
+          <button type="button" onclick="agregarFilaIngrediente()" class="relative z-10 text-sm liquid-glass text-[#382944] px-4 py-2.5 rounded-2xl font-bold hover:bg-white/80 transition-all active:scale-95">
             + Agregar ingrediente
           </button>
         </div>
 
         <!-- Grupo 3: Instrucciones / Pasos -->
-        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
-          <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">3. Preparación</h3>
+        <div class="liquid-glass-strong p-4 rounded-2xl space-y-3 relative z-10">
+          <h3 class="text-xs font-bold text-purple-800 uppercase tracking-wider">3. Preparación</h3>
           <div>
-            <label class="block text-sm font-bold text-gray-700 mb-1">Instrucciones / Pasos</label>
-            <textarea id="rec-pasos" rows="4" class="w-full p-2.5 text-base border rounded-lg bg-white" placeholder="1. Mezclar los ingredientes secos..."></textarea>
+            <label class="block text-sm font-bold text-[#382944] mb-1.5">Instrucciones / Pasos</label>
+            <textarea id="rec-pasos" rows="4" class="w-full p-3 text-base rounded-2xl liquid-input text-[#2d2338] placeholder:text-[#867391] focus:outline-none" placeholder="1. Mezclar los ingredientes secos..."></textarea>
           </div>
         </div>
 
         <!-- Botones de Acción Fijos / Sticky -->
-        <div class="sticky bottom-4 z-10 bg-white/95 backdrop-blur-md p-3 rounded-xl shadow-lg border border-gray-200 space-y-2">
-          <button type="submit" id="btn-submit-receta" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg text-base shadow transition-colors">Guardar Receta</button>
-          <button type="button" id="btn-cancelar-edicion" onclick="cancelarEdicion()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 rounded-lg text-sm hidden transition-colors">Cancelar Edición</button>
+        <div class="sticky bottom-24 z-10 liquid-glass-strong p-3 rounded-2xl space-y-2">
+          <button type="submit" id="btn-submit-receta" class="w-full liquid-cta font-bold py-3.5 rounded-2xl text-base">Guardar Receta</button>
+          <button type="button" id="btn-cancelar-edicion" onclick="cancelarEdicion()" class="w-full liquid-glass hover:bg-white/80 text-[#4a3552] font-bold py-2.5 rounded-2xl text-sm hidden transition-colors">Cancelar Edición</button>
         </div>
       </form>
     </section>
 
     <!-- SECCIÓN: GUARDAR / RESPALDO -->
     <section id="sec-guardar" class="tab-content hidden">
-      <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-        <i class="fa-solid fa-file-excel text-emerald-600"></i> Respaldo de recetas
+      <h2 class="text-2xl font-bold tracking-tight mb-4 px-1 flex items-center gap-2.5 text-[#2d2338]">
+        <span class="w-9 h-9 rounded-2xl liquid-glass-strong flex items-center justify-center text-rose-500">
+          <i class="fa-solid fa-file-excel"></i>
+        </span>
+        Respaldo de recetas
       </h2>
-      <div class="bg-white p-6 rounded-xl shadow space-y-4">
-        <p class="text-sm text-gray-600">
+      <div class="liquid-glass p-6 rounded-3xl space-y-4">
+        <p class="text-sm text-[#4e3b59] leading-relaxed">
           Exporta o importa tus recetas en formato CSV compatible con Excel para respaldar tu información de manera externa.
         </p>
 
         <!-- Botón Exportar CSV -->
-        <button onclick="exportarRespaldoCSV()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg text-base shadow flex items-center justify-center gap-2">
+        <button onclick="exportarRespaldoCSV()" class="w-full liquid-cta font-bold py-3.5 rounded-2xl text-base flex items-center justify-center gap-2.5">
           <i class="fa-solid fa-file-arrow-down text-xl"></i> Exportar Respaldo CSV
         </button>
 
         <!-- Botón Importar CSV -->
         <div>
-          <button onclick="document.getElementById('input-archivo-csv').click()" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-lg text-base shadow flex items-center justify-center gap-2">
-            <i class="fa-solid fa-file-arrow-up text-xl"></i> Cargar y Sincronizar Respaldo CSV
+          <button onclick="document.getElementById('input-archivo-csv').click()" class="w-full liquid-glass-strong hover:bg-white/90 text-[#2d2338] font-bold py-3.5 rounded-2xl text-base flex items-center justify-center gap-2.5 transition-all active:scale-98">
+            <i class="fa-solid fa-file-arrow-up text-xl text-purple-600"></i> Cargar y Sincronizar Respaldo CSV
           </button>
           <input type="file" id="input-archivo-csv" accept=".csv" onchange="importarRespaldoCSV(event)" class="hidden">
         </div>
@@ -146,111 +248,113 @@
   </main>
 
   <!-- MODAL PANTALLA COMPLETA (AMPLIAR / MODO COCINA) -->
-  <div id="modal-pantalla-completa" class="fixed inset-0 bg-[#231202] text-white z-50 hidden flex flex-col p-6 overflow-y-auto">
-    <div class="flex items-center justify-between pb-4 border-b border-amber-800/50">
-      <button onclick="cerrarPantallaCompleta()" class="text-amber-100 hover:text-white text-2xl p-2 bg-amber-950/80 rounded-full w-12 h-12 flex items-center justify-center shadow">
+  <div id="modal-pantalla-completa" class="fixed inset-0 kitchen-glass-bg text-white z-50 hidden flex flex-col p-4 sm:p-6 overflow-y-auto">
+    <div class="flex items-center justify-between pb-4 border-b border-white/15 max-w-xl mx-auto w-full">
+      <button onclick="cerrarPantallaCompleta()" class="text-pink-100 hover:text-white text-2xl p-2 bg-white/15 backdrop-blur-md border border-white/25 rounded-full w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center shrink-0 transition-transform active:scale-95">
         <i class="fa-solid fa-chevron-down"></i>
       </button>
-      <h2 id="fullscreen-titulo" class="text-2xl md:text-3xl font-extrabold text-center text-amber-100 px-4 flex-1"></h2>
-      <div class="w-12"></div>
+      <h2 id="fullscreen-titulo" class="text-xl sm:text-3xl font-extrabold text-center text-pink-50 px-3 flex-1 break-words"></h2>
+      <div class="w-11 sm:w-12 shrink-0"></div>
     </div>
 
-    <div class="text-center py-4 text-amber-200 text-base md:text-lg font-semibold border-b border-amber-800/40">
+    <div class="text-center py-3.5 text-amber-200/95 text-sm sm:text-lg font-semibold border-b border-white/15 max-w-xl mx-auto w-full">
       <p id="fullscreen-info"></p>
     </div>
 
-    <div class="flex-1 my-6 space-y-10 max-w-xl mx-auto w-full">
-      <div>
-        <h3 class="text-amber-400 font-extrabold text-xl md:text-2xl uppercase tracking-wider mb-4 flex items-center justify-between gap-2 border-b border-amber-900/60 pb-2">
-          <span class="flex items-center gap-2"><i class="fa-solid fa-list-check text-amber-400"></i> Ingredientes</span>
-          <!-- Selector de porciones interactivo integrado -->
-          <div id="fullscreen-escalas" class="flex gap-1"></div>
-        </h3>
-        <ul id="fullscreen-ingredientes" class="space-y-3 text-white text-xl md:text-2xl leading-relaxed font-bold pl-1"></ul>
+    <div class="flex-1 my-5 space-y-6 sm:space-y-8 max-w-xl mx-auto w-full">
+      <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-4 sm:p-5 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3 mb-4">
+          <h3 class="text-amber-300 font-extrabold text-base sm:text-xl uppercase tracking-wider flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-list-check text-pink-300"></i> Ingredientes
+          </h3>
+          <!-- Selector de porciones interactivo adaptado al ancho -->
+          <div id="fullscreen-escalas" class="flex items-center gap-1 sm:gap-1.5 flex-wrap shrink-0"></div>
+        </div>
+        <ul id="fullscreen-ingredientes" class="space-y-3 text-white text-lg sm:text-2xl leading-relaxed font-bold pl-1"></ul>
       </div>
 
-      <div>
-        <h3 class="text-amber-400 font-extrabold text-xl md:text-2xl uppercase tracking-wider mb-4 flex items-center gap-2 border-b border-amber-900/60 pb-2">
-          <i class="fa-solid fa-fire-burner text-amber-400"></i> Preparación
+      <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-4 sm:p-5">
+        <h3 class="text-amber-300 font-extrabold text-base sm:text-xl uppercase tracking-wider mb-4 flex items-center gap-2 border-b border-white/15 pb-3">
+          <i class="fa-solid fa-fire-burner text-amber-300"></i> Preparación
         </h3>
-        <div id="fullscreen-pasos" class="text-amber-50 text-lg md:text-xl leading-loose font-medium pl-1 whitespace-pre-line"></div>
+        <div id="fullscreen-pasos" class="text-pink-50/95 text-base sm:text-xl leading-loose font-medium pl-1 whitespace-pre-line"></div>
       </div>
     </div>
   </div>
 
   <!-- MODAL VER INGREDIENTES Y PASOS -->
-  <div id="modal-ver-receta" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col relative overflow-hidden">
+  <div id="modal-ver-receta" class="fixed inset-0 bg-purple-950/25 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="liquid-glass-strong rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col relative overflow-hidden text-[#2d2338]">
       <!-- Header del Modal -->
-      <div class="flex items-center justify-between p-4 border-b">
-        <h2 id="modal-ver-titulo" class="text-xl font-bold text-gray-800"></h2>
-        <button onclick="cerrarModalVerReceta()" class="text-gray-400 hover:text-gray-600 p-2 text-xl font-bold">
+      <div class="flex items-center justify-between p-4 border-b border-white/60 bg-white/40">
+        <h2 id="modal-ver-titulo" class="text-xl font-bold text-[#2d2338]"></h2>
+        <button onclick="cerrarModalVerReceta()" class="liquid-glass text-[#5b4668] hover:text-rose-600 p-2 rounded-full w-9 h-9 flex items-center justify-center text-lg font-bold transition-colors">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <!-- Contenido Scrollable -->
       <div class="p-5 overflow-y-auto flex-1 space-y-4">
-        <p id="modal-ver-info" class="text-sm text-gray-500"></p>
+        <p id="modal-ver-info" class="text-sm font-medium text-[#685475]"></p>
         
         <!-- Escalador de porciones -->
-        <div class="flex items-center justify-between bg-emerald-50 p-2.5 rounded-lg">
-          <span class="text-xs font-bold text-emerald-800">Escalar Porciones:</span>
-          <div id="modal-ver-escalas" class="flex gap-1 text-xs"></div>
+        <div class="flex items-center justify-between gap-2 liquid-glass p-3 rounded-2xl">
+          <span class="text-xs font-bold text-purple-900">Escalar Porciones:</span>
+          <div id="modal-ver-escalas" class="flex gap-1.5 text-xs shrink-0"></div>
         </div>
 
-        <div>
-          <p class="font-bold text-gray-800 text-sm mb-1">Ingredientes (<span id="modal-ver-factor-label">1x</span>):</p>
-          <ul id="modal-ver-ingredientes" class="list-disc ml-5 space-y-1 text-sm text-gray-700"></ul>
+        <div class="liquid-glass p-4 rounded-2xl">
+          <p class="font-bold text-[#2d2338] text-sm mb-2">Ingredientes (<span id="modal-ver-factor-label">1x</span>):</p>
+          <ul id="modal-ver-ingredientes" class="list-disc ml-5 space-y-1.5 text-sm text-[#3c2d47] font-medium"></ul>
         </div>
 
-        <div>
-          <p class="font-bold text-gray-800 text-sm mb-1">Pasos de preparación:</p>
-          <p id="modal-ver-pasos" class="whitespace-pre-line bg-gray-50 p-3 rounded-lg border text-sm text-gray-700 leading-relaxed"></p>
+        <div class="liquid-glass p-4 rounded-2xl">
+          <p class="font-bold text-[#2d2338] text-sm mb-2">Pasos de preparación:</p>
+          <p id="modal-ver-pasos" class="whitespace-pre-line bg-white/50 p-3 rounded-xl border border-white/70 text-sm text-[#3c2d47] leading-relaxed"></p>
         </div>
 
         <div id="modal-ver-timer-container"></div>
       </div>
       <!-- Footer: Botón Editar (izq) y Ampliar Receta (der) -->
-      <div class="flex items-center justify-between p-4 border-t bg-gray-50">
-        <button id="modal-ver-btn-editar" class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 shadow hover:bg-emerald-700">
+      <div class="flex items-center justify-between p-4 border-t border-white/60 bg-white/45 gap-3">
+        <button id="modal-ver-btn-editar" class="liquid-cta px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-2">
           <i class="fa-solid fa-pen-to-square"></i> Editar
         </button>
-        <button id="modal-ver-btn-ampliar" class="bg-gray-800 text-white px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 shadow hover:bg-gray-900">
-          <i class="fa-solid fa-expand"></i> Ampliar Receta
+        <button id="modal-ver-btn-ampliar" class="liquid-glass-strong hover:bg-white text-[#2d2338] px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-2 transition-colors">
+          <i class="fa-solid fa-expand text-purple-700"></i> Ampliar Receta
         </button>
       </div>
     </div>
   </div>
 
   <!-- MODAL DE CONFIRMACIÓN DE ELIMINACIÓN -->
-  <div id="modal-eliminar" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center space-y-4">
-      <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-xl">
+  <div id="modal-eliminar" class="fixed inset-0 bg-purple-950/25 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="liquid-glass-strong rounded-3xl max-w-sm w-full p-6 text-center space-y-4 text-[#2d2338]">
+      <div class="w-12 h-12 bg-rose-100/80 border border-rose-200 text-rose-500 rounded-2xl flex items-center justify-center mx-auto text-xl shadow-sm">
         <i class="fa-solid fa-triangle-exclamation"></i>
       </div>
-      <h3 class="text-lg font-bold text-gray-800">¿Eliminar receta?</h3>
-      <p class="text-sm text-gray-600">Esta acción no se puede deshacer.</p>
+      <h3 class="text-lg font-bold text-[#2d2338]">¿Eliminar receta?</h3>
+      <p class="text-sm text-[#5d4a6a]">Esta acción no se puede deshacer.</p>
       <div class="flex gap-3 pt-2">
-        <button onclick="cerrarModalEliminar()" class="flex-1 bg-gray-200 text-gray-700 font-bold py-2.5 rounded-lg text-sm hover:bg-gray-300">Cancelar</button>
-        <button id="btn-confirmar-eliminar" class="flex-1 bg-red-600 text-white font-bold py-2.5 rounded-lg text-sm hover:bg-red-700 shadow">Eliminar</button>
+        <button onclick="cerrarModalEliminar()" class="flex-1 liquid-glass hover:bg-white/80 text-[#453352] font-bold py-2.5 rounded-2xl text-sm transition-colors">Cancelar</button>
+        <button id="btn-confirmar-eliminar" class="flex-1 bg-rose-500/90 hover:bg-rose-600 text-white font-bold py-2.5 rounded-2xl text-sm shadow-md transition-colors">Eliminar</button>
       </div>
     </div>
   </div>
 
   <!-- Navegación Inferior Móvil -->
-  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around items-end pt-1 pb-2 text-center text-xs text-gray-600 z-10 max-w-xl mx-auto">
-    <button onclick="cambiarTab('sec-recetas')" class="p-1 flex-1 text-emerald-600 font-bold flex flex-col items-center" id="btn-sec-recetas">
-      <i class="fa-solid fa-book-open text-xl mb-1"></i>
+  <nav class="fixed bottom-3 left-3 right-3 liquid-glass-strong rounded-3xl flex justify-around items-end pt-1.5 pb-2 text-center text-xs text-[#645070] z-20 max-w-xl mx-auto">
+    <button onclick="cambiarTab('sec-recetas')" class="p-1.5 px-4 flex-1 text-[#2d2338] font-bold flex flex-col items-center rounded-2xl liquid-pill-active transition-all" id="btn-sec-recetas">
+      <i class="fa-solid fa-book-open text-lg mb-0.5 text-rose-500"></i>
       <span>Recetas</span>
     </button>
     <div onclick="cambiarTab('sec-agregar')" class="flex-1 flex flex-col items-center relative cursor-pointer group" id="btn-sec-agregar">
-      <div class="absolute -top-5 bg-emerald-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-xl group-hover:bg-emerald-700 transition-transform active:scale-95 ">
+      <div class="absolute -top-6 liquid-cta w-12 h-12 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
         <i class="fa-solid fa-plus text-lg"></i>
       </div>
-      <span class="mt-9 pt-0 block">Nueva</span>
+      <span class="mt-8 pt-0.5 block font-semibold">Nueva</span>
     </div>
-    <button onclick="cambiarTab('sec-guardar')" class="p-1 flex-1 flex flex-col items-center" id="btn-sec-guardar">
-      <i class="fa-solid fa-floppy-disk text-xl mb-1"></i>
+    <button onclick="cambiarTab('sec-guardar')" class="p-1.5 px-4 flex-1 flex flex-col items-center rounded-2xl transition-all hover:text-[#2d2338]" id="btn-sec-guardar">
+      <i class="fa-solid fa-floppy-disk text-lg mb-0.5"></i>
       <span>Respaldo</span>
     </button>
   </nav>
@@ -309,7 +413,7 @@
       if (!toast) return;
 
       txt.innerText = mensaje;
-      icon.className = tipo === 'exito' ? 'fa-solid fa-circle-check text-emerald-400' : 'fa-solid fa-triangle-exclamation text-amber-400';
+      icon.className = tipo === 'exito' ? 'fa-solid fa-circle-check text-rose-500' : 'fa-solid fa-triangle-exclamation text-amber-500';
       
       toast.classList.remove('opacity-0', 'pointer-events-none');
       toast.classList.add('opacity-100', 'translate-y-1');
@@ -351,14 +455,14 @@
       const onlineReal = navigator.onLine;
 
       if (!onlineReal) {
-        statusEl.className = "text-[10px] text-amber-300 font-bold";
+        statusEl.className = "text-[11px] text-amber-700 font-bold";
         statusEl.innerHTML = `<i class="fa-solid fa-wifi-slash"></i> Offline (${cola.length} pendientes)`;
       } else if (cola.length > 0) {
-        statusEl.className = "text-[10px] text-amber-200 font-bold animate-pulse";
+        statusEl.className = "text-[11px] text-purple-800 font-bold animate-pulse";
         statusEl.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin"></i> Sincronizando (${cola.length})...`;
       } else {
-        statusEl.className = "text-[10px] text-emerald-200 font-medium";
-        statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> En Línea`;
+        statusEl.className = "text-[11px] text-purple-700/80 font-semibold";
+        statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-rose-400"></i> En Línea`;
       }
     }
 
@@ -418,7 +522,7 @@
 
       const widget = document.getElementById('reloj-widget');
       if (widget) {
-        widget.innerHTML = `<div>${fechaFormateada}</div><div class="font-bold">${horaFormateada}</div>`;
+        widget.innerHTML = `<div class="text-[10px] text-[#6b5678]">${fechaFormateada}</div><div class="font-bold text-[#2d2338]">${horaFormateada}</div>`;
       }
     }
     setInterval(actualizarReloj, 1000);
@@ -473,13 +577,27 @@
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.getElementById(tabId).classList.remove('hidden');
       
-      document.getElementById('btn-sec-recetas').classList.remove('text-emerald-600', 'font-bold');
-      document.getElementById('btn-sec-agregar').classList.remove('text-emerald-600', 'font-bold');
-      document.getElementById('btn-sec-guardar').classList.remove('text-emerald-600', 'font-bold');
+      ['btn-sec-recetas', 'btn-sec-agregar', 'btn-sec-guardar'].forEach(btnId => {
+        const el = document.getElementById(btnId);
+        if (el) {
+          el.classList.remove('text-[#2d2338]', 'font-bold', 'liquid-pill-active');
+          el.classList.add('text-[#645070]');
+          const icon = el.querySelector('i');
+          if (icon && btnId !== 'btn-sec-agregar') {
+            icon.classList.remove('text-rose-500');
+          }
+        }
+      });
       
       const activeEl = document.getElementById('btn-' + tabId);
       if (activeEl) {
-        activeEl.classList.add('text-emerald-600', 'font-bold');
+        activeEl.classList.remove('text-[#645070]');
+        activeEl.classList.add('text-[#2d2338]', 'font-bold');
+        if (tabId !== 'sec-agregar') {
+          activeEl.classList.add('liquid-pill-active');
+          const icon = activeEl.querySelector('i');
+          if (icon) icon.classList.add('text-rose-500');
+        }
       }
 
       if(tabId === 'sec-recetas') cargarRecetas();
@@ -492,7 +610,7 @@
     function agregarFilaIngrediente(nombre = '', cantidad = '', unidad = 'grs') {
       const cont = document.getElementById('contenedor-ingredientes-receta');
       const div = document.createElement('div');
-      div.className = 'flex flex-wrap sm:flex-nowrap gap-2 items-center bg-white p-2.5 rounded-lg border shadow-sm';
+      div.className = 'ingrediente-row relative z-10 flex flex-wrap sm:flex-nowrap gap-2 items-center liquid-glass p-2.5 rounded-2xl';
       
       const standardUnits = ['grs', 'cda(s)', 'cdta(s)', 'ml', 'taza(s)', 'pza(s)'];
       const esCustom = unidad && !standardUnits.includes(unidad);
@@ -501,45 +619,60 @@
       const labelTexto = valorSelect === 'otra' ? 'Otra...' : valorSelect;
       
       div.innerHTML = `
-        <input type="text" placeholder="Ingrediente" value="${nombre}" class="ing-nombre flex-1 min-w-[120px] p-2 border rounded-lg text-sm" required>
-        <input type="number" step="0.01" placeholder="Cant." value="${cantidad}" class="ing-cant w-20 p-2 border rounded-lg text-sm" required>
+        <input type="text" placeholder="Ingrediente" value="${nombre}" class="ing-nombre flex-1 min-w-[120px] p-2.5 rounded-xl liquid-input text-sm text-[#2d2338] placeholder:text-[#867391] focus:outline-none" required>
+        <input type="number" step="0.01" placeholder="Cant." value="${cantidad}" class="ing-cant w-20 p-2.5 rounded-xl liquid-input text-sm text-[#2d2338] placeholder:text-[#867391] focus:outline-none" required>
         
         <!-- Menú desplegable personalizado de unidad -->
         <div class="relative inline-block text-left w-28">
-          <button type="button" onclick="toggleUnidadDropdown(this, event)" class="w-full p-2 border rounded-lg text-sm bg-white flex items-center justify-between shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500">
+          <button type="button" onclick="toggleUnidadDropdown(this, event)" class="w-full p-2.5 rounded-xl text-sm liquid-input text-[#2d2338] font-medium flex items-center justify-between focus:outline-none">
             <span class="ing-unidad-label truncate">${labelTexto}</span>
-            <i class="fa-solid fa-chevron-down text-xs text-gray-400"></i>
+            <i class="fa-solid fa-chevron-down text-xs text-purple-500/80"></i>
           </button>
           <input type="hidden" class="ing-unidad-val" value="${valorSelect}">
-          <div class="ing-unidad-menu hidden absolute left-0 mt-1 w-32 bg-white border rounded-lg shadow-lg z-30 py-1 text-sm">
-            <button type="button" onclick="seleccionarUnidad(this, 'grs', event)" class="w-full text-left px-3 py-1.5 hover:bg-gray-100 text-gray-700">grs</button>
-            <button type="button" onclick="seleccionarUnidad(this, 'cda(s)', event)" class="w-full text-left px-3 py-1.5 hover:bg-gray-100 text-gray-700">cda(s)</button>
-            <button type="button" onclick="seleccionarUnidad(this, 'cdta(s)', event)" class="w-full text-left px-3 py-1.5 hover:bg-gray-100 text-gray-700">cdta(s)</button>
-            <button type="button" onclick="seleccionarUnidad(this, 'ml', event)" class="w-full text-left px-3 py-1.5 hover:bg-gray-100 text-gray-700">ml</button>
-            <button type="button" onclick="seleccionarUnidad(this, 'taza(s)', event)" class="w-full text-left px-3 py-1.5 hover:bg-gray-100 text-gray-700">taza(s)</button>
-            <button type="button" onclick="seleccionarUnidad(this, 'pza(s)', event)" class="w-full text-left px-3 py-1.5 hover:bg-gray-100 text-gray-700">pza(s)</button>
-            <button type="button" onclick="seleccionarUnidad(this, 'otra', event)" class="w-full text-left px-3 py-1.5 hover:bg-gray-100 text-gray-700 border-t">Otra...</button>
+          <div class="ing-unidad-menu hidden absolute left-0 mt-1.5 w-36 liquid-dropdown rounded-2xl z-50 py-1.5 text-sm">
+            <button type="button" onclick="seleccionarUnidad(this, 'grs', event)" class="w-full text-left px-3.5 py-2 hover:bg-pink-100/75 text-[#2d2338] font-medium">grs</button>
+            <button type="button" onclick="seleccionarUnidad(this, 'cda(s)', event)" class="w-full text-left px-3.5 py-2 hover:bg-pink-100/75 text-[#2d2338] font-medium">cda(s)</button>
+            <button type="button" onclick="seleccionarUnidad(this, 'cdta(s)', event)" class="w-full text-left px-3.5 py-2 hover:bg-pink-100/75 text-[#2d2338] font-medium">cdta(s)</button>
+            <button type="button" onclick="seleccionarUnidad(this, 'ml', event)" class="w-full text-left px-3.5 py-2 hover:bg-pink-100/75 text-[#2d2338] font-medium">ml</button>
+            <button type="button" onclick="seleccionarUnidad(this, 'taza(s)', event)" class="w-full text-left px-3.5 py-2 hover:bg-pink-100/75 text-[#2d2338] font-medium">taza(s)</button>
+            <button type="button" onclick="seleccionarUnidad(this, 'pza(s)', event)" class="w-full text-left px-3.5 py-2 hover:bg-pink-100/75 text-[#2d2338] font-medium">pza(s)</button>
+            <button type="button" onclick="seleccionarUnidad(this, 'otra', event)" class="w-full text-left px-3.5 py-2 hover:bg-pink-100/75 text-purple-900 font-semibold border-t border-pink-200/60">Otra...</button>
           </div>
         </div>
 
-        <input type="text" placeholder="Ej. pizca" value="${valorCustom}" class="ing-unidad-custom ${esCustom ? '' : 'hidden'} w-24 p-2 border rounded-lg text-sm">
-        <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-700 text-base px-2"><i class="fa-solid fa-trash"></i></button>
+        <input type="text" placeholder="Ej. pizca" value="${valorCustom}" class="ing-unidad-custom ${esCustom ? '' : 'hidden'} w-24 p-2.5 rounded-xl liquid-input text-sm text-[#2d2338] placeholder:text-[#867391] focus:outline-none">
+        <button type="button" onclick="this.parentElement.remove()" class="liquid-glass text-rose-500 hover:text-rose-600 text-sm w-9 h-9 rounded-xl flex items-center justify-center transition-colors"><i class="fa-solid fa-trash"></i></button>
       `;
       cont.appendChild(div);
     }
 
-    function toggleUnidadDropdown(btn, event) {
-      event.stopPropagation();
-      document.querySelectorAll('.ing-unidad-menu').forEach(menu => {
-        if (menu !== btn.parentElement.querySelector('.ing-unidad-menu')) {
-          menu.classList.add('hidden');
-        }
+    function cerrarTodosLosMenusFlotantes() {
+      document.querySelectorAll('.ing-unidad-menu').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.ingrediente-row').forEach(row => {
+        row.classList.remove('z-50');
+        row.classList.add('z-10');
       });
       document.querySelectorAll('[id^="menu-ctx-"]').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.receta-card').forEach(card => {
+        card.classList.remove('z-40');
+        card.classList.add('z-10');
+      });
+    }
 
-      const menu = btn.parentElement.querySelector('.ing-unidad-menu');
-      if (menu) {
-        menu.classList.toggle('hidden');
+    function toggleUnidadDropdown(btn, event) {
+      event.stopPropagation();
+      const targetMenu = btn.parentElement.querySelector('.ing-unidad-menu');
+      const targetRow = btn.closest('.ingrediente-row');
+      const estabaOculto = targetMenu ? targetMenu.classList.contains('hidden') : true;
+
+      cerrarTodosLosMenusFlotantes();
+
+      if (targetMenu && estabaOculto) {
+        targetMenu.classList.remove('hidden');
+        if (targetRow) {
+          targetRow.classList.remove('z-10');
+          targetRow.classList.add('z-50');
+        }
       }
     }
 
@@ -548,13 +681,12 @@
       const container = btnItem.closest('.relative');
       const hiddenInput = container.querySelector('.ing-unidad-val');
       const label = container.querySelector('.ing-unidad-label');
-      const menu = container.querySelector('.ing-unidad-menu');
-      const row = container.parentElement;
+      const row = container.closest('.ingrediente-row');
       const customInput = row.querySelector('.ing-unidad-custom');
 
       hiddenInput.value = valor;
       label.innerText = valor === 'otra' ? 'Otra...' : valor;
-      menu.classList.add('hidden');
+      cerrarTodosLosMenusFlotantes();
 
       if (valor === 'otra') {
         customInput.classList.remove('hidden');
@@ -718,7 +850,7 @@
         escalasCont.innerHTML = [0.5, 1, 2, 3].map(f => {
           const esActivo = Math.abs(Number(factor) - Number(f)) < 0.001;
           return `
-            <button onclick="cambiarEscalaPantallaCompleta('${r.id}', ${f})" class="px-2 py-1 rounded font-bold text-xs ${esActivo ? 'bg-amber-600 text-white' : 'bg-amber-950 text-amber-200 border border-amber-800'}">
+            <button onclick="cambiarEscalaPantallaCompleta('${r.id}', ${f})" class="px-2 sm:px-2.5 py-1 rounded-xl font-bold text-xs transition-all ${esActivo ? 'liquid-cta' : 'bg-white/10 text-pink-100 border border-white/20 hover:bg-white/20'}">
               ${f === 0.5 ? '½x' : f + 'x'}
             </button>
           `;
@@ -728,9 +860,9 @@
       const listaIng = document.getElementById('fullscreen-ingredientes');
       listaIng.innerHTML = (r.ingredientes || []).map(i => {
         const cantCalculada = (i.cantidad * factor).toFixed(2).replace(/\.00$/, '');
-        return `<li class="flex justify-between items-baseline border-b border-amber-900/30 pb-1">
+        return `<li class="flex justify-between items-baseline border-b border-white/10 pb-2 gap-3">
           <span>• ${i.nombre}</span>
-          <span class="text-amber-300 font-extrabold ml-2">${cantCalculada} ${i.unidad}</span>
+          <span class="text-amber-300 font-extrabold shrink-0">${cantCalculada} ${i.unidad}</span>
         </li>`;
       }).join('');
 
@@ -771,7 +903,7 @@
       escalasCont.innerHTML = [0.5, 1, 2, 3].map(f => {
         const esActivo = Math.abs(Number(factor) - Number(f)) < 0.001;
         return `
-          <button onclick="cambiarEscalaModal('${r.id}', ${f})" class="px-2.5 py-1 rounded font-bold ${esActivo ? 'bg-emerald-600 text-white' : 'bg-white text-gray-700 border'}">
+          <button onclick="cambiarEscalaModal('${r.id}', ${f})" class="px-2.5 py-1 rounded-xl font-bold transition-all ${esActivo ? 'liquid-cta' : 'liquid-glass text-[#453352] hover:bg-white/80'}">
             ${f === 0.5 ? '½x' : f + 'x'}
           </button>
         `;
@@ -788,15 +920,15 @@
       const timerContainer = document.getElementById('modal-ver-timer-container');
       if (tiempoMin > 0) {
         timerContainer.innerHTML = `
-          <div class="mt-4 bg-gray-50 border p-3 rounded-lg flex items-center justify-between">
+          <div class="mt-4 liquid-glass p-3.5 rounded-2xl flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <i class="fa-solid fa-stopwatch text-emerald-600 text-lg"></i>
-              <span id="modal-timer-display-${r.id}" class="font-mono font-bold text-base">${String(tiempoMin).padStart(2, '0')}:00</span>
+              <i class="fa-solid fa-stopwatch text-rose-500 text-lg"></i>
+              <span id="modal-timer-display-${r.id}" class="font-mono font-bold text-base text-[#2d2338]">${String(tiempoMin).padStart(2, '0')}:00</span>
             </div>
-            <div class="flex gap-1">
-              <button onclick="iniciarTemporizadorModal('${r.id}',${tiempoMin})" class="bg-emerald-600 text-white text-xs px-2.5 py-1 rounded font-bold">Iniciar</button>
-              <button onclick="pausarTemporizador('${r.id}')" class="bg-amber-500 text-white text-xs px-2.5 py-1 rounded font-bold">Pausa</button>
-              <button onclick="resetTemporizadorModal('${r.id}',${tiempoMin})" class="bg-gray-300 text-gray-700 text-xs px-2.5 py-1 rounded font-bold">Reset</button>
+            <div class="flex gap-1.5">
+              <button onclick="iniciarTemporizadorModal('${r.id}',${tiempoMin})" class="liquid-cta text-xs px-3 py-1.5 rounded-xl font-bold">Iniciar</button>
+              <button onclick="pausarTemporizador('${r.id}')" class="liquid-glass hover:bg-white/80 text-[#3b2947] text-xs px-2.5 py-1.5 rounded-xl font-bold">Pausa</button>
+              <button onclick="resetTemporizadorModal('${r.id}',${tiempoMin})" class="liquid-glass hover:bg-white/80 text-[#5c4769] text-xs px-2.5 py-1.5 rounded-xl font-bold">Reset</button>
             </div>
           </div>
         `;
@@ -840,9 +972,9 @@
       btns.forEach(btn => {
         const btnFactor = parseFloat(btn.getAttribute('data-factor'));
         if (Math.abs(btnFactor - factor) < 0.001) {
-          btn.className = `btn-escala-${id} px-2.5 py-1 rounded font-bold bg-emerald-600 text-white`;
+          btn.className = `btn-escala-${id} px-2.5 py-1 rounded-xl font-bold liquid-cta`;
         } else {
-          btn.className = `btn-escala-${id} px-2.5 py-1 rounded font-bold bg-white text-gray-700 border`;
+          btn.className = `btn-escala-${id} px-2.5 py-1 rounded-xl font-bold liquid-glass text-[#453352]`;
         }
       });
 
@@ -938,14 +1070,14 @@
       } else {
         alert('¡Receta copiada al portapapeles!');
       }
-      document.querySelectorAll('[id^="menu-ctx-"]').forEach(el => el.classList.add('hidden'));
+      cerrarTodosLosMenusFlotantes();
     }
 
     function compartirWhatsApp(id) {
       const texto = generarTextoReceta(id);
       const urlWhatsApp = `https://wa.me/?text=${encodeURIComponent(texto)}`;
       window.open(urlWhatsApp, '_blank');
-      document.querySelectorAll('[id^="menu-ctx-"]').forEach(el => el.classList.add('hidden'));
+      cerrarTodosLosMenusFlotantes();
     }
 
     function mostrarVistaCompartir(id, event) {
@@ -971,31 +1103,33 @@
     // --- MENÚ CONTEXTUAL Y ELIMINACIÓN ---
     function toggleMenuContextual(id, event) {
       event.stopPropagation();
-      document.querySelectorAll('[id^="menu-ctx-"]').forEach(el => {
-        if (el.id !== `menu-ctx-${id}`) {
-          el.classList.add('hidden');
-        }
-      });
-      document.querySelectorAll('.ing-unidad-menu').forEach(el => el.classList.add('hidden'));
+      const targetMenu = document.getElementById(`menu-ctx-${id}`);
+      const targetCard = document.getElementById(`card-receta-${id}`);
+      const estabaOculto = targetMenu ? targetMenu.classList.contains('hidden') : true;
 
-      const menu = document.getElementById(`menu-ctx-${id}`);
-      if (menu) {
+      cerrarTodosLosMenusFlotantes();
+
+      if (targetMenu && estabaOculto) {
         const mainView = document.getElementById(`menu-view-main-${id}`);
         const shareView = document.getElementById(`menu-view-share-${id}`);
         if (mainView && shareView) {
           mainView.classList.remove('hidden');
           shareView.classList.add('hidden');
         }
-        menu.classList.toggle('hidden');
+        targetMenu.classList.remove('hidden');
+        if (targetCard) {
+          targetCard.classList.remove('z-10');
+          targetCard.classList.add('z-40');
+        }
       }
     }
 
     window.addEventListener('click', () => {
-      document.querySelectorAll('[id^="menu-ctx-"]').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.ing-unidad-menu').forEach(el => el.classList.add('hidden'));
+      cerrarTodosLosMenusFlotantes();
     });
 
     function confirmarEliminarReceta(id) {
+      cerrarTodosLosMenusFlotantes();
       recetaAEliminarId = id;
       document.getElementById('modal-eliminar').classList.remove('hidden');
     }
@@ -1038,7 +1172,7 @@
       filtradas.sort((a, b) => (b.favorita ? 1 : 0) - (a.favorita ? 1 : 0));
 
       if (filtradas.length === 0) {
-        contenedor.innerHTML = '<p class="text-center text-base text-gray-400 py-8">No hay recetas guardadas aún.</p>';
+        contenedor.innerHTML = '<p class="text-center text-base text-[#6d597a] py-8 liquid-glass rounded-3xl">No hay recetas guardadas aún.</p>';
         return;
       }
 
@@ -1046,51 +1180,52 @@
         const moldeTexto = (r.molde && r.molde.trim() !== '') ? r.molde : '-';
 
         return `
-        <div class="bg-white rounded-xl shadow-md p-4 space-y-3 relative ${r.favorita ? 'border-2 border-red-300' : ''}">
-          <div class="flex justify-between items-start">
+        <div id="card-receta-${r.id}" class="receta-card liquid-glass rounded-3xl p-4 space-y-3 relative z-10 transition-all ${r.favorita ? 'ring-2 ring-pink-300/80' : ''}">
+          <div class="flex justify-between items-start gap-2">
             <div>
-              <h3 class="font-bold text-gray-800 text-xl">${r.nombre}</h3>
-              <p class="text-sm text-gray-500 mt-0.5">
-                <i class="fa-regular fa-clock mr-1"></i>${r.tiempo || '--'} min | 
-                <i class="fa-solid fa-cookie-bite mr-1"></i>Molde: ${moldeTexto}
+              <h3 class="font-bold text-[#2d2338] text-xl leading-snug">${r.nombre}</h3>
+              <p class="text-sm text-[#634f70] mt-1 font-medium">
+                <i class="fa-regular fa-clock mr-1 text-purple-500"></i>${r.tiempo || '--'} min
+                <span class="mx-1.5 text-purple-300">•</span>
+                <i class="fa-solid fa-whiskey-glass mr-1 text-amber-500"></i>Molde: ${moldeTexto}
               </p>
             </div>
-            <div class="flex gap-2 items-center relative">
-              <button onclick="toggleFavorito('${r.id}')" class="text-base p-1" title="Favorito">
-                <i class="fa-solid fa-paw ${r.favorita ? 'text-red-500' : 'text-gray-300 hover:text-red-400'}"></i>
+            <div class="flex gap-1.5 items-center relative">
+              <button onclick="toggleFavorito('${r.id}')" class="liquid-glass text-base w-9 h-9 rounded-full flex items-center justify-center transition-transform active:scale-90" title="Favorito">
+                <i class="fa-solid fa-paw ${r.favorita ? 'text-rose-500' : 'text-[#9a86a8] hover:text-rose-400'}"></i>
               </button>
-              <button onclick="editarReceta('${r.id}')" class="text-emerald-600 hover:text-emerald-800 text-base p-1" title="Editar">
+              <button onclick="editarReceta('${r.id}')" class="liquid-glass text-[#4a3552] hover:text-purple-700 text-base w-9 h-9 rounded-full flex items-center justify-center transition-transform active:scale-90" title="Editar">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
               <!-- Botón de Menú Contextual "Más" con opciones de compartir integradas -->
               <div class="relative">
-                <button onclick="toggleMenuContextual('${r.id}', event)" class="text-gray-400 hover:text-gray-600 text-base p-1.5" title="Más opciones">
+                <button onclick="toggleMenuContextual('${r.id}', event)" class="liquid-glass text-[#5b4668] hover:text-[#2d2338] text-base w-9 h-9 rounded-full flex items-center justify-center transition-transform active:scale-90" title="Más opciones">
                   <i class="fa-solid fa-ellipsis-vertical"></i>
                 </button>
-                <div id="menu-ctx-${r.id}" class="hidden absolute right-0 mt-1 w-48 bg-white border rounded-lg shadow-lg z-20 py-1 text-sm">
+                <div id="menu-ctx-${r.id}" class="hidden absolute right-0 mt-1.5 w-48 liquid-dropdown rounded-2xl z-50 py-1.5 text-sm">
                   <!-- Vista Principal del Menú -->
                   <div id="menu-view-main-${r.id}">
-                    <button onclick="abrirPantallaCompleta('${r.id}')" class="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-700">
-                      <i class="fa-solid fa-expand text-gray-400"></i> Ampliar
+                    <button onclick="abrirPantallaCompleta('${r.id}')" class="w-full text-left px-4 py-2.5 hover:bg-pink-100/75 flex items-center gap-2.5 text-[#2d2338] font-medium">
+                      <i class="fa-solid fa-expand text-purple-500"></i> Ampliar
                     </button>
-                    <button onclick="mostrarVistaCompartir('${r.id}', event)" class="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center justify-between text-gray-700">
-                      <span class="flex items-center gap-2"><i class="fa-solid fa-share-nodes text-gray-400"></i> Compartir</span>
-                      <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+                    <button onclick="mostrarVistaCompartir('${r.id}', event)" class="w-full text-left px-4 py-2.5 hover:bg-pink-100/75 flex items-center justify-between text-[#2d2338] font-medium">
+                      <span class="flex items-center gap-2.5"><i class="fa-solid fa-share-nodes text-amber-500"></i> Compartir</span>
+                      <i class="fa-solid fa-chevron-right text-xs text-purple-400"></i>
                     </button>
-                    <button onclick="confirmarEliminarReceta('${r.id}')" class="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2 text-red-600">
-                      <i class="fa-solid fa-trash-can text-red-400"></i> Eliminar
+                    <button onclick="confirmarEliminarReceta('${r.id}')" class="w-full text-left px-4 py-2.5 hover:bg-rose-100/75 flex items-center gap-2.5 text-rose-600 font-medium">
+                      <i class="fa-solid fa-trash-can text-rose-400"></i> Eliminar
                     </button>
                   </div>
                   <!-- Vista Secundaria de Compartir (Copiar / WhatsApp) -->
                   <div id="menu-view-share-${r.id}" class="hidden">
-                    <button onclick="mostrarMenuPrincipal('${r.id}', event)" class="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-500 border-b font-medium">
+                    <button onclick="mostrarMenuPrincipal('${r.id}', event)" class="w-full text-left px-4 py-2.5 hover:bg-pink-100/75 flex items-center gap-2 text-[#645070] border-b border-pink-200/60 font-semibold">
                       <i class="fa-solid fa-arrow-left text-xs"></i> Volver
                     </button>
-                    <button onclick="copiarRecetaText('${r.id}')" class="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2 text-gray-700">
-                      <i class="fa-regular fa-copy text-gray-400"></i> Copiar Receta
+                    <button onclick="copiarRecetaText('${r.id}')" class="w-full text-left px-4 py-2.5 hover:bg-pink-100/75 flex items-center gap-2.5 text-[#2d2338] font-medium">
+                      <i class="fa-regular fa-copy text-purple-500"></i> Copiar Receta
                     </button>
-                    <button onclick="compartirWhatsApp('${r.id}')" class="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2 text-emerald-700 font-medium">
-                      <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i> WhatsApp
+                    <button onclick="compartirWhatsApp('${r.id}')" class="w-full text-left px-4 py-2.5 hover:bg-pink-100/75 flex items-center gap-2.5 text-purple-900 font-semibold">
+                      <i class="fa-brands fa-whatsapp text-rose-500 text-base"></i> WhatsApp
                     </button>
                   </div>
                 </div>
@@ -1099,9 +1234,11 @@
           </div>
 
           <!-- Botón para abrir modal "Ver Ingredientes y Pasos" -->
-          <button onclick="abrirModalVerReceta('${r.id}')" class="w-full text-left font-bold text-emerald-700 text-base border-t pt-3 mt-2 flex items-center justify-between hover:text-emerald-800">
+          <button onclick="abrirModalVerReceta('${r.id}')" class="w-full text-left font-bold text-[#382545] text-base border-t border-white/60 pt-3 mt-1 flex items-center justify-between hover:text-rose-600 transition-colors">
             <span>Ver Ingredientes y Pasos</span>
-            <i class="fa-solid fa-chevron-right text-xs"></i>
+            <span class="w-7 h-7 rounded-full liquid-glass flex items-center justify-center text-xs text-purple-700">
+              <i class="fa-solid fa-chevron-right"></i>
+            </span>
           </button>
         </div>
       `;
