@@ -1,4 +1,4 @@
-const CACHE_NAME = 'recetario-cache-v2.1';
+const CACHE_NAME = 'recetario-cache-v2.3';
 
 // Archivos locales esenciales del núcleo que se precargan al instalar
 const ASSETS_TO_CACHE = [
@@ -67,6 +67,11 @@ self.addEventListener('fetch', (event) => {
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');
           }
+          return new Response('Sin conexión y recurso no disponible en caché.', {
+            status: 503,
+            statusText: 'Service Unavailable',
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
         });
       })
   );
